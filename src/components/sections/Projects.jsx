@@ -484,7 +484,7 @@ export default function Projects({ activeTab: controlledTab, onTabChange }) {
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.96, y: 12 }}
               transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
-              className="relative z-10 w-full max-w-2xl rounded-2xl bg-white dark:bg-[#111115] border border-black/[0.1] dark:border-white/[0.12] shadow-2xl overflow-hidden"
+              className="relative z-10 w-full max-w-2xl studio-radius bg-white dark:bg-[#111115] border border-black/[0.1] dark:border-white/[0.12] shadow-2xl overflow-hidden"
             >
               <div className={`h-[3px] w-full bg-gradient-to-r ${inspected.theme.topBar}`} />
               <div className="p-6 sm:p-7 space-y-6">

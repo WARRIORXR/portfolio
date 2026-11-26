@@ -157,7 +157,7 @@ export default function Skills() {
 
       {/* Progressive Color Pipeline Strip */}
       <SectionItem className="mt-8">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-px bg-black/[0.08] dark:bg-white/[0.09] border border-black/[0.08] dark:border-white/[0.09] rounded-2xl overflow-hidden shadow-sm">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-px bg-black/[0.08] dark:bg-white/[0.09] border border-black/[0.08] dark:border-white/[0.09] studio-radius overflow-hidden shadow-sm">
           {WORKFLOW_STAGES.map((stage) => (
             <div key={stage.step} className="relative bg-white dark:bg-[#111115] p-4 sm:p-5 flex items-center justify-between gap-3">
               <span aria-hidden="true" className={`absolute bottom-0 inset-x-0 h-[2px] ${stage.bar}`} />

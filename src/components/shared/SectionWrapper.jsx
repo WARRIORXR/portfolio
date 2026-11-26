@@ -55,21 +55,41 @@ export function SectionItem({ children, className = '' }) {
   )
 }
 
-export function SectionTitle({ index, label, title, italicWord, subtitle, accent = 'emerald' }) {
-  const theme = ACCENT_STYLES[accent] || ACCENT_STYLES.emerald
+export function SectionTitle({ index, label, title, italicWord, subtitle, accent = 'brand' }) {
+  const theme = ACCENT_STYLES[accent]
 
   return (
     <div className="mb-10 sm:mb-14">
       <motion.div variants={itemVariants} className="flex items-center justify-between gap-4 mb-5">
         <div className="flex items-center gap-3">
-          <span className={`mono-label text-[11px] px-2.5 py-0.5 rounded-full border font-semibold ${theme.badge}`}>
-            {index}
-          </span>
+          {theme ? (
+            <span className={`mono-label text-[11px] px-2.5 py-0.5 rounded-full border font-semibold ${theme.badge}`}>
+              {index}
+            </span>
+          ) : (
+            <span
+              className="mono-label text-[11px] px-2.5 py-0.5 rounded-full font-semibold"
+              style={{
+                backgroundColor: 'var(--brand-soft)',
+                border: '1px solid var(--brand-border)',
+                color: 'var(--brand-1)',
+              }}
+            >
+              {index}
+            </span>
+          )}
           <span className="mono-label text-[11px] text-[#586375] dark:text-neutral-400">
             / {label}
           </span>
         </div>
-        <span className={`hidden sm:block h-px flex-1 bg-gradient-to-r ${theme.line}`} />
+        {theme ? (
+          <span className={`hidden sm:block h-px flex-1 bg-gradient-to-r ${theme.line}`} />
+        ) : (
+          <span
+            className="hidden sm:block h-px flex-1"
+            style={{ background: 'linear-gradient(90deg, var(--brand-border), transparent)' }}
+          />
+        )}
       </motion.div>
 
       <div className="grid gap-4 lg:grid-cols-12 lg:items-end">
@@ -81,7 +101,13 @@ export function SectionTitle({ index, label, title, italicWord, subtitle, accent
           {italicWord && (
             <>
               {' '}
-              <span className={`font-serif italic font-normal bg-gradient-to-r ${theme.serif} bg-clip-text text-transparent text-[1.09em]`}>
+              <span
+                className={
+                  theme
+                    ? `font-serif italic font-normal bg-gradient-to-r ${theme.serif} bg-clip-text text-transparent text-[1.09em]`
+                    : 'font-serif italic font-normal editorial-gradient-text text-[1.09em]'
+                }
+              >
                 {italicWord}
               </span>
             </>

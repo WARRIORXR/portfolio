@@ -16,14 +16,15 @@ import {
   User,
   Cpu,
   Mail,
+  Palette,
 } from 'lucide-react'
 import { Github, Linkedin, Whatsapp } from './BrandIcons'
 import { personalInfo } from '../../data/personalInfo'
-import { useTheme } from '../../context/ThemeContext'
+import { STUDIO_PALETTES, useTheme } from '../../context/ThemeContext'
 import { gmailComposeUrl, whatsappUrl } from '../../lib/links'
 
 export default function CommandPalette({ open, onClose, onSwitchProjectTab }) {
-  const { toggleTheme, isDark } = useTheme()
+  const { toggleTheme, isDark, palette, setPalette, geometry, setGeometry } = useTheme()
   const [query, setQuery] = useState('')
   const [activeIndex, setActiveIndex] = useState(0)
   const [copiedEmail, setCopiedEmail] = useState(false)
@@ -129,6 +130,30 @@ export default function CommandPalette({ open, onClose, onSwitchProjectTab }) {
           onClose()
         },
       },
+      ...Object.values(STUDIO_PALETTES).map((p) => ({
+        id: `palette-${p.id}`,
+        group: 'Design Studio',
+        label: `Color Signature: ${p.label}`,
+        hint: palette === p.id ? 'Active' : 'Palette',
+        icon: Palette,
+        accent: 'text-emerald-600 dark:text-emerald-400',
+        run: () => {
+          setPalette(p.id)
+          onClose()
+        },
+      })),
+      {
+        id: 'act-geometry',
+        group: 'Design Studio',
+        label: geometry === 'soft' ? 'Corner Geometry: Switch to Sharp Swiss' : 'Corner Geometry: Switch to Soft Atelier',
+        hint: geometry === 'soft' ? 'Sharp' : 'Soft',
+        icon: Sparkles,
+        accent: 'text-violet-600 dark:text-violet-400',
+        run: () => {
+          setGeometry((g) => (g === 'soft' ? 'sharp' : 'soft'))
+          onClose()
+        },
+      },
       {
         id: 'act-resume-view',
         group: 'Resume & Links',
@@ -211,7 +236,7 @@ export default function CommandPalette({ open, onClose, onSwitchProjectTab }) {
       },
     ],
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [copiedEmail, isDark]
+    [copiedEmail, isDark, palette, geometry]
   )
 
   const filtered = useMemo(() => {

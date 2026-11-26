@@ -7,6 +7,7 @@ import ErrorBoundary from '../shared/ErrorBoundary'
 import { personalInfo, education, experience, stats } from '../../data/personalInfo'
 import useGithubContributions from '../../hooks/useGithubContributions'
 import { gmailComposeUrl, whatsappUrl } from '../../lib/links'
+import { useTheme } from '../../context/ThemeContext'
 
 const ContributionSkyline = lazy(() => import('../ui/contribution-skyline'))
 
@@ -50,6 +51,7 @@ function StatCell({ value, suffix, label, index }) {
 }
 
 export default function About() {
+  const { paletteConfig } = useTheme()
   const contributions = useGithubContributions(personalInfo.githubUsername)
   const [copied, setCopied] = useState(false)
 
@@ -71,7 +73,7 @@ export default function About() {
         title="Analytical depth meets"
         italicWord="execution."
         subtitle="Bridging Computer Science theory with real-world data pipelines, dashboards, and machine learning."
-        accent="emerald"
+        accent="brand"
       />
 
       <div className="grid gap-10 lg:grid-cols-12 lg:gap-12">
@@ -81,9 +83,10 @@ export default function About() {
             <div className="relative pl-5 sm:pl-6 space-y-2.5">
               <span
                 aria-hidden="true"
-                className="absolute left-0 top-1 bottom-1 w-[3px] rounded-full bg-gradient-to-b from-emerald-500 via-teal-500 to-blue-500"
+                className="absolute left-0 top-1 bottom-1 w-[3px] rounded-full"
+                style={{ background: 'linear-gradient(to bottom, var(--brand-1), var(--brand-2), var(--brand-3))' }}
               />
-              <div className="mono-label text-[10px] text-emerald-700 dark:text-emerald-400">
+              <div className="mono-label text-[10px]" style={{ color: 'var(--brand-1)' }}>
                 Personal Narrative
               </div>
               <p className="text-base sm:text-lg leading-[1.7] text-[#283040] dark:text-neutral-200 font-normal">
@@ -93,7 +96,7 @@ export default function About() {
           </SectionItem>
 
           <SectionItem>
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-px bg-black/[0.08] dark:bg-white/[0.09] border border-black/[0.08] dark:border-white/[0.09] rounded-2xl overflow-hidden shadow-sm">
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-px bg-black/[0.08] dark:bg-white/[0.09] border border-black/[0.08] dark:border-white/[0.09] studio-radius overflow-hidden shadow-sm">
               {stats.map((s, idx) => (
                 <StatCell key={s.label} value={s.value} suffix={s.suffix} label={s.label} index={idx} />
               ))}
@@ -317,24 +320,25 @@ export default function About() {
       <SectionItem className="mt-14">
         <div className="mb-4 flex items-center justify-between">
           <h3 className="mono-label text-[11px] text-[#586375] dark:text-neutral-400 flex items-center gap-2">
-            <span className="h-2 w-2 rounded-full bg-emerald-500" />
+            <span className="h-2 w-2 rounded-full" style={{ backgroundColor: 'var(--brand-1)' }} />
             Contribution Activity &middot; @{personalInfo.githubUsername}
           </h3>
-          <span className="hidden sm:inline font-mono text-[10px] text-emerald-700 dark:text-emerald-400">
+          <span className="hidden sm:inline font-mono text-[10px]" style={{ color: 'var(--brand-1)' }}>
             Interactive 2D / 3D Isometric Skyline
           </span>
         </div>
         <Suspense
-          fallback={<div className="h-44 rounded-2xl border border-black/[0.08] dark:border-white/[0.08] bg-[#efede7] dark:bg-[#111115] animate-pulse" />}
+          fallback={<div className="h-44 studio-radius border border-black/[0.08] dark:border-white/[0.08] bg-[#efede7] dark:bg-[#111115] animate-pulse" />}
         >
           <ErrorBoundary
             fallback={
-              <div className="h-40 rounded-2xl border border-black/[0.08] dark:border-white/[0.08] bg-[#efede7] dark:bg-[#111115]" aria-hidden />
+              <div className="h-40 studio-radius border border-black/[0.08] dark:border-white/[0.08] bg-[#efede7] dark:bg-[#111115]" aria-hidden />
             }
           >
             <ContributionSkyline
               data={contributions}
-              className="rounded-2xl border border-emerald-600/15 dark:border-emerald-400/20 bg-white dark:bg-[#111115] shadow-sm"
+              palette={paletteConfig.skyline}
+              className="studio-radius border bg-white dark:bg-[#111115] shadow-sm transition-colors duration-300"
             />
           </ErrorBoundary>
         </Suspense>

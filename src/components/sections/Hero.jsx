@@ -125,14 +125,24 @@ export default function Hero({ onJumpToLab }) {
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
-              className="inline-flex flex-wrap items-center gap-2.5 rounded-full border border-emerald-500/30 dark:border-emerald-400/25 bg-gradient-to-r from-emerald-50/90 via-teal-50/70 to-sky-50/80 dark:from-emerald-500/10 dark:to-sky-500/10 px-3.5 py-1.5 text-xs font-medium text-emerald-950 dark:text-emerald-200 shadow-sm"
+              className="inline-flex flex-wrap items-center gap-2.5 studio-pill px-3.5 py-1.5 text-xs font-medium text-[#0e1422] dark:text-neutral-100 shadow-sm bg-white/90 dark:bg-[#111115]/90"
+              style={{ border: '1px solid var(--brand-border)' }}
             >
               <span className="relative flex h-2 w-2">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-500 opacity-75" />
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-600 dark:bg-emerald-400" />
+                <span
+                  className="animate-ping absolute inline-flex h-full w-full rounded-full opacity-75"
+                  style={{ backgroundColor: 'var(--brand-1)' }}
+                />
+                <span
+                  className="relative inline-flex rounded-full h-2 w-2"
+                  style={{ backgroundColor: 'var(--brand-1)' }}
+                />
               </span>
               <span>Open for</span>
-              <span className="relative inline-flex h-4 min-w-[126px] items-center overflow-hidden font-semibold text-emerald-700 dark:text-emerald-300">
+              <span
+                className="relative inline-flex h-4 min-w-[126px] items-center overflow-hidden font-semibold"
+                style={{ color: 'var(--brand-1)' }}
+              >
                 <AnimatePresence mode="wait">
                   <motion.span
                     key={ROLES[roleIndex]}
@@ -146,9 +156,9 @@ export default function Hero({ onJumpToLab }) {
                   </motion.span>
                 </AnimatePresence>
               </span>
-              <span className="text-emerald-900/25 dark:text-white/25">/</span>
-              <span className="flex items-center gap-1 text-emerald-800/80 dark:text-emerald-300/80">
-                <MapPin className="w-3 h-3" />
+              <span className="opacity-25">/</span>
+              <span className="flex items-center gap-1 text-[#586375] dark:text-neutral-400">
+                <MapPin className="w-3 h-3" style={{ color: 'var(--brand-1)' }} />
                 {personalInfo.location}
               </span>
             </motion.div>
@@ -161,7 +171,7 @@ export default function Hero({ onJumpToLab }) {
               className="space-y-4"
             >
               <div className="mono-label text-[11px] text-[#586375] dark:text-neutral-400 flex items-center gap-2">
-                <span className="h-1.5 w-1.5 rounded-full bg-gradient-to-r from-emerald-500 to-blue-500" />
+                <span className="h-2 w-2 rounded-full brand-gradient-bg" />
                 Portfolio Index &middot; 2026 Edition
               </div>
               <h1 className="text-4xl sm:text-6xl xl:text-[68px] font-bold tracking-[-0.035em] text-[#0e1422] dark:text-[#f4f4f5] leading-[1.03]">
@@ -186,7 +196,7 @@ export default function Hero({ onJumpToLab }) {
               <button
                 type="button"
                 onClick={() => scrollTo('projects')}
-                className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#0e1422] via-[#064e3b] to-[#065f46] hover:from-emerald-700 hover:to-teal-700 text-white dark:from-emerald-400 dark:to-teal-300 dark:text-[#09090b] dark:hover:from-emerald-300 dark:hover:to-teal-200 px-6 py-3 text-sm font-semibold transition-all active:scale-[0.98] shadow-md shadow-emerald-950/15"
+                className="inline-flex items-center gap-2 studio-pill brand-gradient-bg text-white px-6 py-3 text-sm font-semibold hover:opacity-90 transition-all active:scale-[0.98] shadow-md"
               >
                 <span>Explore Case Studies</span>
                 <ArrowDown className="w-4 h-4" />
@@ -196,9 +206,9 @@ export default function Hero({ onJumpToLab }) {
                 href={personalInfo.resume}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-full border border-black/[0.11] dark:border-white/[0.15] bg-white dark:bg-[#111115] px-5 py-3 text-sm font-medium text-[#0e1422] dark:text-white hover:border-emerald-600/40 dark:hover:border-emerald-400/50 transition-all active:scale-[0.98] shadow-sm"
+                className="inline-flex items-center gap-2 studio-pill border border-black/[0.11] dark:border-white/[0.15] bg-white dark:bg-[#111115] px-5 py-3 text-sm font-medium text-[#0e1422] dark:text-white hover:opacity-85 transition-all active:scale-[0.98] shadow-sm"
               >
-                <FileText className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
+                <FileText className="w-4 h-4" style={{ color: 'var(--brand-1)' }} />
                 <span>Resume</span>
                 <ArrowUpRight className="w-3.5 h-3.5 text-[#586375] dark:text-neutral-400" />
               </a>
@@ -398,7 +408,7 @@ export default function Hero({ onJumpToLab }) {
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.55, delay: 0.25 }}
-          className="mt-12 sm:mt-16 grid grid-cols-2 lg:grid-cols-4 gap-px bg-black/[0.08] dark:bg-white/[0.09] border border-black/[0.08] dark:border-white/[0.09] rounded-2xl overflow-hidden shadow-sm"
+          className="mt-12 sm:mt-16 grid grid-cols-2 lg:grid-cols-4 gap-px bg-black/[0.08] dark:bg-white/[0.09] border border-black/[0.08] dark:border-white/[0.09] studio-radius overflow-hidden shadow-sm"
         >
           {PILLARS.map((pillar) => (
             <div

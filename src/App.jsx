@@ -33,15 +33,24 @@ export default function App() {
 
   return (
     <ThemeProvider>
-      <div className="relative min-h-screen bg-[#faf9f6] text-[#0e1422] dark:bg-[#09090b] dark:text-[#f4f4f5] selection:bg-emerald-500/20 selection:text-inherit font-sans antialiased transition-colors duration-300">
-        {/* Continuous soft multi-hue ambient backdrop binding sections together */}
+      <div className="relative min-h-screen bg-[#faf9f6] text-[#0e1422] dark:bg-[#09090b] dark:text-[#f4f4f5] selection:bg-black/10 selection:text-inherit font-sans antialiased transition-colors duration-300">
+        {/* Continuous soft multi-hue ambient backdrop synced dynamically to Studio Palette */}
         <div
           aria-hidden="true"
           className="pointer-events-none fixed inset-0 z-0 overflow-hidden"
         >
-          <div className="absolute -top-40 left-[-10%] h-[520px] w-[520px] rounded-full bg-emerald-400/15 dark:bg-emerald-500/10 blur-[120px]" />
-          <div className="absolute top-32 right-[-8%] h-[460px] w-[460px] rounded-full bg-sky-400/15 dark:bg-sky-500/10 blur-[120px]" />
-          <div className="absolute bottom-[-10%] left-[25%] h-[420px] w-[520px] rounded-full bg-violet-400/10 dark:bg-violet-500/10 blur-[130px]" />
+          <div
+            className="absolute -top-40 left-[-10%] h-[520px] w-[520px] rounded-full opacity-[0.16] dark:opacity-[0.12] blur-[125px] transition-colors duration-500"
+            style={{ backgroundColor: 'var(--brand-1)' }}
+          />
+          <div
+            className="absolute top-32 right-[-8%] h-[460px] w-[460px] rounded-full opacity-[0.14] dark:opacity-[0.10] blur-[125px] transition-colors duration-500"
+            style={{ backgroundColor: 'var(--brand-3)' }}
+          />
+          <div
+            className="absolute bottom-[-10%] left-[25%] h-[420px] w-[520px] rounded-full opacity-[0.10] dark:opacity-[0.09] blur-[130px] transition-colors duration-500"
+            style={{ backgroundColor: 'var(--brand-2)' }}
+          />
         </div>
 
         <Navbar onOpenCommand={openPalette} />
