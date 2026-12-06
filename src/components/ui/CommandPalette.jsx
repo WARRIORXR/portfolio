@@ -21,7 +21,7 @@ import {
 import { Github, Linkedin, Whatsapp } from './BrandIcons'
 import { personalInfo } from '../../data/personalInfo'
 import { STUDIO_PALETTES, useTheme } from '../../context/ThemeContext'
-import { gmailComposeUrl, whatsappUrl } from '../../lib/links'
+import { gmailComposeUrl, whatsappUrl, resumeDownloadUrl } from '../../lib/links'
 
 export default function CommandPalette({ open, onClose, onSwitchProjectTab }) {
   const { toggleTheme, isDark, palette, setPalette, geometry, setGeometry } = useTheme()
@@ -175,10 +175,7 @@ export default function CommandPalette({ open, onClose, onSwitchProjectTab }) {
         icon: FileDown,
         accent: 'text-emerald-600 dark:text-emerald-400',
         run: () => {
-          const a = document.createElement('a')
-          a.href = '/Tanish_Jaswal_Data_Analyst_Resume.pdf'
-          a.download = 'Tanish_Jaswal_Data_Analyst_Resume.pdf'
-          a.click()
+          window.open(resumeDownloadUrl(), '_blank', 'noopener,noreferrer')
           onClose()
         },
       },

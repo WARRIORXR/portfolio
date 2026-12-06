@@ -59,3 +59,9 @@ export function hostAndPath(url, maxLength = 34) {
   const text = String(url ?? '').replace(/^https?:\/\//, '')
   return text.length > maxLength ? `${text.slice(0, maxLength - 1)}…` : text
 }
+
+/** Direct download URL for Google Drive resume links, falling back to the original URL. */
+export function resumeDownloadUrl(url = personalInfo.resume) {
+  const match = String(url ?? '').match(/\/file\/d\/([^/]+)/)
+  return match ? `https://drive.google.com/uc?export=download&id=${match[1]}` : url
+}

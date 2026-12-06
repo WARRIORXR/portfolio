@@ -6,7 +6,7 @@ import { SectionWrapper, SectionItem, SectionTitle } from '../shared/SectionWrap
 import ErrorBoundary from '../shared/ErrorBoundary'
 import { personalInfo, education, experience, stats } from '../../data/personalInfo'
 import useGithubContributions from '../../hooks/useGithubContributions'
-import { gmailComposeUrl, whatsappUrl } from '../../lib/links'
+import { gmailComposeUrl, whatsappUrl, resumeDownloadUrl } from '../../lib/links'
 import { useTheme } from '../../context/ThemeContext'
 
 const ContributionSkyline = lazy(() => import('../ui/contribution-skyline'))
@@ -176,8 +176,9 @@ export default function About() {
                 </span>
                 <div className="flex items-center gap-2">
                   <a
-                    href="/Tanish_Jaswal_Data_Analyst_Resume.pdf"
-                    download="Tanish_Jaswal_Data_Analyst_Resume.pdf"
+                    href={resumeDownloadUrl()}
+                    target="_blank"
+                    rel="noopener noreferrer"
                     className="inline-flex items-center gap-1 rounded-full border border-emerald-500/25 bg-emerald-500/10 px-2.5 py-1 font-mono text-[11px] font-medium text-emerald-800 dark:text-emerald-300 hover:bg-emerald-500/20 transition-colors"
                   >
                     <FileDown className="w-3 h-3" />
